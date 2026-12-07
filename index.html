@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dawn Iron 50 Videos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a coach's clock at 6am, no chatter
+   IDEA: the gym interval timer on the wall
+   PICTURE: a 3D mannequin doing the move, beside big digits
+   COLOUR and TYPE: cast iron + chalk, sunrise coral accent; Barlow Condensed + Inter
+   LAYOUT: set tabs, 3D figure + timer, then the set as a tappable list */
+:root{color-scheme:light dark;--bg:light-dark(#f3f1ec,#141516);--panel:#1d1e20;--ink:light-dark(#1b1c1e,#ecebe7);--mute:light-dark(#5d5f63,#9c9ea3);--line:light-dark(#dcd9d2,#2b2d30);--card:light-dark(#fff,#1b1c1e);--acc:#ff5a36;--chalk:#f1efe9}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;cursor:pointer;color:inherit}button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--panel);color:var(--chalk);padding:14px max(4vw,12px) 18px}
+.tabs{display:flex;gap:8px;margin-bottom:14px}
+.tabs button{flex:1;min-height:46px;border-radius:12px;border:1px solid #3a3c40;background:#26282b;font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:22px}
+.tabs button[aria-pressed=true]{background:var(--chalk);color:#1b1c1e;border-color:var(--chalk)}
+.viewer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(14px,3vw,28px);align-items:start}
+.vid{background:#000;border-radius:14px;overflow:hidden;aspect-ratio:16/9}.vid iframe{width:100%;height:100%;border:0;display:block}
+.pose{background:#26282b;border-radius:14px;position:relative;aspect-ratio:1/1;max-height:440px;overflow:hidden;touch-action:none;cursor:grab}
+.pose canvas{position:absolute;inset:0;width:100%!important;height:100%!important}
+.pose .hint{position:absolute;left:10px;bottom:8px;font-size:12px;color:#8d8f94;pointer-events:none}
+.pose .view{position:absolute;right:6px;bottom:6px;display:flex;gap:4px}
+.pose .view button{border:0;border-radius:8px;background:#34363a;color:#d7d6d1;font-size:12px;min-height:30px;padding:0 9px}
+.blk{color:var(--acc);font-weight:600;font-size:14px}
+.hd{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.ex{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:clamp(30px,4.5vw,44px);line-height:1.05;margin:2px 0 4px}
+.reps{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:clamp(30px,5vw,44px);line-height:1;color:var(--acc)}
+.pill{display:inline-block;background:var(--chalk);color:#1b1c1e;border-radius:999px;padding:2px 11px;font-size:13px;font-weight:600;white-space:nowrap;margin-left:8px;vertical-align:6px}
+.tips{font-size:14.5px;line-height:1.4;color:#d7d6d1;margin-top:10px}
+.tips h4{margin:10px 0 3px;font-size:12px;font-weight:600;color:#9c9ea3;letter-spacing:.02em}
+.tips ul{list-style:none;margin:0;padding:0}.tips li{position:relative;padding:2px 0 2px 18px}
+.tips .do li::before{content:"";position:absolute;left:3px;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--acc)}
+.tips .no li::before{content:"✕";position:absolute;left:2px;top:2px;font-size:11px;font-weight:700;color:#ff7a5c}
+.tips p{margin:0}
+.demo{color:#ff8a6e;font-size:14px;font-weight:600;display:inline-block;margin-top:10px;padding:4px 0}
+.nav{display:flex;gap:10px;margin-top:12px}
+.nav button{flex:1;min-height:52px;border-radius:12px;border:1px solid #3a3c40;background:#26282b;font-weight:600;font-size:16px}
+.nav .nx{background:var(--acc);border-color:var(--acc);color:#1b1c1e}
+@media(max-width:700px){.viewer{grid-template-columns:minmax(0,1fr)}.pose{aspect-ratio:auto;height:min(70vw,300px)}}
+</style>
+<header class="top"><div class="wrap">
+<div class="tabs" id="tabs"><button data-s="0">Set 1</button><button data-s="1">Set 2</button><button data-s="2">Set 3</button></div>
+<div class="viewer">
+<div class="vid"><iframe id="yt" title="Exercise demo" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+<div class="info">
+<div class="blk" id="blk"></div>
+<div class="ex"><span id="ex"></span><span class="pill" id="wt"></span></div>
+<div class="reps" id="reps"></div>
+<div class="tips" id="tips"></div>
+<a class="demo" id="demo" target="_blank" rel="noopener">Open on YouTube ↗</a>
+<div class="nav"><button id="prev">◀ Prev</button><button id="next" class="nx">Next ▶</button></div>
+</div>
+</div>
+</div></header>
+
+<style>
+.list{padding:20px max(4vw,14px) 40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.card h3{font-family:"Barlow Condensed",sans-serif;font-size:26px;margin:0 0 6px;line-height:1.1}
+.card h3 small{display:block;color:var(--acc);font-family:Inter,sans-serif;font-size:14px;font-weight:600;margin-top:2px}
+.row{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;border:0;background:none;text-align:left;padding:4px;border-radius:10px;min-height:64px}
+.row:hover{background:var(--line)}.row.on{background:#ff5a3626;box-shadow:inset 3px 0 0 var(--acc)}
+.row .th{width:64px;height:58px;border-radius:8px;background:#26282b;object-fit:cover;display:block}
+.row b{font-weight:600;display:block}.row span{color:var(--acc);font-weight:600;font-size:14px}.row em{font-style:normal;color:var(--mute);font-size:14px;white-space:nowrap}
+</style>
+<main class="wrap"><div class="list" id="list"></div></main>
+
+<script>
+{
+const E={
+catcow:["Cat-cow","Mat","Slow breath per rep. Round fully, then arch fully."],
+wgs:["World's greatest stretch","Mat","Lunge, elbow to instep, rotate arm up. Alternate sides."],
+pull:["Band pull-aparts","Band 2 of 5","Arms straight at chest height, squeeze shoulder blades, slow return."],
+wpull:["Band W-pulls","Band 1 of 5","Pull band apart, elbows drop to ribs, hands end up and out. Neck long."],
+h9090:["90/90 hip switches","Mat","Sit tall, rotate both knees side to side."],
+gbm:["Glute bridge march","Mat","Hold the bridge, lift one foot at a time. Hips level."],
+pry:["Goblet squat pry","15 lb","Sit deep, elbows push knees out, shift side to side."],
+sqr:["Deep squat with reach","Bodyweight","Deep squat, one hand down, other arm reaches up. Alternate."],
+hinge:["Hip hinge drill","Bodyweight","Hands on hips, push hips back, stand tall, squeeze glutes."],
+coss:["Cossack squat","Bodyweight","Wide stance, shift into a deep side squat. Alternate."],
+tn:["Thread the needle","Mat","All fours, arm slides under, then opens up. Then switch sides."],
+frog:["Frog stretch","Mat","Forearms down, knees wide, rock hips back slowly."],
+inch:["Inchworm to push-up","Bodyweight","Walk hands out, one push-up, walk back."],
+swing:["Kettlebell swing","25 lb","Hike back, snap hips, bell floats to chest. Arms loose."],
+sas:["Single-arm swing","20 lb","Same hip snap, one hand. Then switch hands."],
+kbdl:["Kettlebell deadlift","25 lb","Hips back, flat back, push the floor away."],
+gsq:["Goblet squat","25 lb","Bell at chest, sit between heels, stand tall."],
+gcoss:["Goblet cossack squat","15 lb","Bell at chest, shift side to side into a deep side squat."],
+cln:["Alternating clean","20 lb","Bell lands soft on the forearm. Alternate hands each rep."],
+reneg:["Plank row","20 lb","Wide feet, one hand down, row the bell. Then switch hands."],
+lunge:["Goblet reverse lunge","25 lb","Bell at chest, step back, alternate legs."],
+fp:["Floor press","20 lb","On your back, press the bell up. Then switch hands."],
+slL:["Single-leg deadlift: left leg","20 lb","Bell in right hand, hinge on left leg, back leg long."],
+slR:["Single-leg deadlift: right leg","20 lb","Bell in left hand, hinge on right leg, back leg long."],
+tguL:["Turkish get-up: left","15 lb","One slow rep up and down. Arm locked, gaze forward."],
+tguR:["Turkish get-up: right","15 lb","One slow rep up and down. Arm locked, gaze forward."],
+wmL:["Windmill: left hand up","15 lb","Bell overhead, push hips out, slide free hand down your leg."],
+wmR:["Windmill: right hand up","15 lb","Bell overhead, push hips out, slide free hand down your leg."],
+sm:["Suitcase march","25 lb","Bell in one hand, march tall, no leaning. Then swap hands."],
+mix:["Two-bell march","25 + 20 lb","One bell per hand, march tall. Swap hands halfway."],
+gmar:["Goblet march","25 lb","Bell at chest, knees to hip height, ribs down."],
+dead:["Dead bug","15 lb","Bell over chest, lower one leg at a time. Low back down."],
+hp:["Hollow hold pullover","15 lb","Low back down, bell from chest to behind head and back."],
+bd:["Bird dog","Mat","Opposite arm and leg long, pause, alternate."],
+bear:["Bear hold drag","20 lb","Knees hovering, drag the bell side to side under you."],
+spL:["Side plank: left","Bodyweight","Left forearm down, thread top arm under and up. Hips high."],
+spR:["Side plank: right","Bodyweight","Right forearm down, thread top arm under and up. Hips high."],
+thru:["Plank pull-through","20 lb","High plank, drag the bell side to side. Hips still."],
+ham:["Hamstring stretch","Band 4 of 5","On your back, band on foot, leg up. Switch at halfway."],
+couch:["Couch stretch","Mat","Back knee to wall, squeeze glute, chest tall. Switch at halfway."],
+pigeon:["Pigeon stretch","Mat","Square hips, fold forward. Switch at halfway."],
+f4:["Figure-4 stretch","Mat","Ankle over knee, pull leg in. Switch at halfway."],
+book:["Open book","Mat","On your side, rotate top arm open. Switch at halfway."],
+child:["Child's pose","Mat","Hands walk side to side. Slow breathing."]};
+const REP={catcow:"8 slow reps",wgs:"4 per side",pull:"15 reps",wpull:"12 reps",h9090:"6 per side",pry:"5 shifts per side",inch:"5 reps",hinge:"10 reps",tn:"5 per side",sqr:"5 per side",gbm:"8 per side",coss:"5 per side",
+swing:"15 reps",gsq:"10 reps",reneg:"6 per side",cln:"5 per side",lunge:"6 per side",fp:"8 per side",tguL:"1 slow rep",tguR:"1 slow rep",mix:"20 steps per hand",dead:"8 per side",spL:"5 reach-throughs",spR:"5 reach-throughs",
+kbdl:"10 reps",sas:"8 per side",gcoss:"4 per side",slL:"6 slow reps",slR:"6 slow reps",wmL:"4 slow reps",wmR:"4 slow reps",gmar:"20 steps",hp:"8 reps",bd:"6 per side",bear:"6 per side",thru:"6 per side",sm:"20 steps per hand",ham:"30 s per side",couch:"30 s per side",pigeon:"30 s per side",f4:"30 s per side",book:"5 per side",child:"45 s",frog:"45 s"};
+const TIPS={
+catcow:[["Hands under shoulders, knees under hips.","Exhale: tuck your tailbone, push the floor away and round your whole back.","Inhale: let your belly drop and your chest move forward."],["Cranking your neck up or down. Move your spine, and let your head just follow.","Rushing. One full breath per rep."],"Whole spine, between your shoulder blades"],
+wgs:[["Step your right foot outside your right hand into a deep lunge.","Drop your right elbow toward your right instep.","Rotate your right arm up to the ceiling, then switch sides."],["Front knee caving in. Keep it over your toes.","Twisting from your lower back. Turn from your upper back."],"Front of the back hip, groin, upper back"],
+pull:[["Hold the band at chest height, hands shoulder-width, arms straight.","Pull it apart until it touches your chest.","Squeeze your shoulder blades together and down, then take 2 seconds to return."],["Shrugging your shoulders toward your ears.","Arching your lower back to finish the rep. Keep your ribs down."],"Back of the shoulders, between the shoulder blades"],
+wpull:[["Start like a pull-apart, arms straight at chest height.","Pull the band apart while your elbows drop down to your ribs.","Finish with your hands beside your head, arms making a W."],["Pushing your chin forward. Keep your neck long.","Letting your elbows drift behind your body."],"Mid back, back of the shoulders"],
+h9090:[["Sit tall with both knees bent and feet wider than your hips.","Rotate both knees to one side so each leg makes a 90-degree angle.","Rotate slowly to the other side."],["Slumping. Sit up tall from your hips.","Forcing your knees to the floor."],"Outer and inner hips"],
+gbm:[["Lie on your back, feet flat, heels close to your glutes.","Squeeze your glutes and lift your hips into a straight line from knees to shoulders.","Hold that, lift one foot an inch, set it down, switch."],["Hips dropping or tilting when a foot lifts.","Arching your lower back to get higher. Lift with your glutes, ribs down."],"Glutes, hamstrings, deep core"],
+pry:[["Hold the bell by the horns at your chest, feet a bit wider than shoulders.","Sit down between your heels with your elbows inside your knees.","Use your elbows to gently push your knees out, and shift side to side."],["Heels lifting off the floor.","Rounding your back. Keep your chest proud."],"Inner thighs, hips, ankles"],
+sqr:[["Sit in a deep bodyweight squat.","Put your left hand on the floor and reach your right arm to the ceiling.","Alternate sides."],["Heels lifting. Put them on a thin book if needed.","Looking up hard. Your head only follows as far as is comfortable."],"Hips, upper back"],
+hinge:[["Stand tall with your hands on your hip creases.","Push your hips back like closing a car door with your butt. Knees soft, back flat.","When you feel your hamstrings, drive your hips forward and squeeze your glutes."],["Squatting down instead of pushing your hips back.","Rounding your back or looking up."],"Hamstrings, glutes. This is the movement behind swings and deadlifts."],
+coss:[["Take a wide stance, toes slightly out.","Sit into one side with that knee over your toes. The other leg stays straight with its toes up.","Keep your chest up and alternate sides."],["The bent leg's heel lifting.","Going deeper than you can control."],"Inner thigh of the straight leg, glute of the bent leg"],
+tn:[["Start on all fours, hands under shoulders.","Slide your right arm under your left arm, palm up, lowering your right shoulder toward the mat.","Open your right arm up to the ceiling. Do all reps, then switch."],["Hips shifting sideways. Keep them over your knees.","Forcing your head down. Rest it only if comfortable."],"Upper back, back of the shoulder"],
+frog:[["On your forearms, knees wide, ankles in line with your knees.","Slowly rock your hips back toward your heels, then forward.","Breathe slowly."],["Pushing into pain. Mild stretch only.","Lower back sagging. Keep a light core brace."],"Inner thighs, groin"],
+inch:[["Stand, hinge and put your hands on the floor. Bend your knees if needed.","Walk your hands out to a plank and do one push-up.","Walk your hands back and stand up."],["Hips sagging in the plank.","Head dropping. Keep your neck in line with your spine."],"Hamstrings, shoulders, chest, core"],
+swing:[["Set the bell a foot in front of you. Hinge, grab it with both hands and tilt it toward you.","Hike it back high between your thighs, like a football snap.","Snap your hips forward and squeeze your glutes so the bell floats to chest height. Let it fall back and hinge again."],["Squatting the swing. It is a hip hinge: hips go back, not down.","Lifting with your arms or shoulders. Your arms are just ropes.","Leaning back at the top. Finish standing tall like a plank."],"Glutes and hamstrings do the work. At the top, squeeze your glutes and brace your abs like someone is about to poke your stomach."],
+sas:[["Same as the two-hand swing with one hand on the handle.","Your free arm stays by your side or moves naturally.","Do 8 on one side, then 8 on the other."],["Letting the bell twist your shoulders. Fight the twist with your core.","Shrugging the working shoulder up."],"Glutes, hamstrings, obliques (sides of your core)"],
+kbdl:[["Set the bell between your feet, feet hip-width.","Push your hips back with a flat back, grab the handle and pull your shoulders down.","Stand up by pushing the floor away, then squeeze your glutes at the top."],["Rounding your back to reach the bell.","Squatting instead of hinging. Shins stay mostly vertical.","Leaning back at the top."],"Glutes, hamstrings, upper back"],
+gsq:[["Hold the bell by the horns at your chest, elbows pointing down.","Sit down between your heels with your elbows inside your knees.","Drive up through your whole foot."],["Knees caving in. Push them out over your toes.","Heels lifting or chest dropping forward."],"Quads, glutes, core"],
+gcoss:[["Hold the bell by the horns at your chest. Take a wide stance.","Sit into one side with that knee over your toes. The other leg stays straight with its toes up.","Stand through the middle and switch sides."],["The bell pulling your chest forward. Stay tall.","Going deeper than you can control."],"Inner thighs, glutes, core"],
+cln:[["Set the bell between your feet and hike it back like a swing.","Snap your hips and pull your elbow back close to your body, so the bell rolls around your hand.","It lands softly in the rack: fist under your chin, elbow tucked to your ribs, wrist straight."],["Swinging it out wide and flipping it over. That smacks your forearm. Keep it close, like zipping up a jacket.","Curling it up with your arm. Your hips do the work.","A bent wrist in the rack."],"Glutes, hamstrings, upper back, grip"],
+reneg:[["Get into a high plank with feet wider than your hips and the bell beside your right hand.","Keep your hips square to the floor and row the bell to your hip, elbow close to your body.","Lower it with control. Do all reps, then switch."],["Hips rotating up toward the rowing side.","Hips sagging."],"Lats, upper back, deep core. Squeeze your glutes and brace like a plank the whole time."],
+lunge:[["Hold the bell by the horns at your chest.","Step one foot back and lower until your back knee nearly touches the floor.","Push through your front heel to stand. Alternate legs."],["Front knee caving in.","Leaning far forward or arching back."],"Front leg's quad and glute"],
+fp:[["Lie on your back, knees bent, bell in one hand, elbow on the floor at about 45 degrees from your body.","Press straight up over your shoulder with a straight wrist.","Lower until your elbow touches the floor. Do all reps, then switch."],["Bent wrist.","Arching your lower back."],"Chest, triceps, front of the shoulder"],
+slL:[["Stand on your left leg with a slight knee bend, bell in your right hand.","Hinge forward as your right leg reaches straight back, like a seesaw.","Go until your body is near flat or your hamstring is tight, then return by squeezing your glute."],["Hips opening toward the ceiling. Keep them square, back toes pointing down.","Rounding your back."],"Standing leg's hamstring and glute, balance"],
+slR:[["Stand on your right leg with a slight knee bend, bell in your left hand.","Hinge forward as your left leg reaches straight back, like a seesaw.","Go until your body is near flat or your hamstring is tight, then return by squeezing your glute."],["Hips opening toward the ceiling. Keep them square, back toes pointing down.","Rounding your back."],"Standing leg's hamstring and glute, balance"],
+tguL:[["Lie on your back with the bell pressed up in your left hand and your left knee bent. Right arm and leg out at 45 degrees.","Roll to your right elbow, then your hand. Lift your hips, sweep your right leg back to a kneel, then stand.","Reverse every step to come down. The bell arm stays locked straight the whole time."],["Bending the elbow or wrist of the bell arm.","Rushing. One slow, controlled rep is the point.","Looking up at the bell if it bothers your neck. Keep your gaze forward."],"Shoulder stability, core, hips. Practise with a shoe balanced on your fist first."],
+tguR:[["Lie on your back with the bell pressed up in your right hand and your right knee bent. Left arm and leg out at 45 degrees.","Roll to your left elbow, then your hand. Lift your hips, sweep your left leg back to a kneel, then stand.","Reverse every step to come down. The bell arm stays locked straight the whole time."],["Bending the elbow or wrist of the bell arm.","Rushing. One slow, controlled rep is the point.","Looking up at the bell if it bothers your neck. Keep your gaze forward."],"Shoulder stability, core, hips. Practise with a shoe balanced on your fist first."],
+wmL:[["Lock the bell overhead in your left hand. Feet a bit wider than hips, both turned about 45 degrees to the right.","Push your hips out to the left and slide your right hand down the inside of your right leg.","Keep the bell arm vertical, go as low as you control, then return."],["Bending the overhead elbow.","Squatting down instead of pushing your hips sideways.","Looking up at the bell if it bothers your neck."],"Obliques, hamstrings, shoulder stability"],
+wmR:[["Lock the bell overhead in your right hand. Feet a bit wider than hips, both turned about 45 degrees to the left.","Push your hips out to the right and slide your left hand down the inside of your left leg.","Keep the bell arm vertical, go as low as you control, then return."],["Bending the overhead elbow.","Squatting down instead of pushing your hips sideways.","Looking up at the bell if it bothers your neck."],"Obliques, hamstrings, shoulder stability"],
+sm:[["Hold the bell in one hand by your side.","Stand tall and march slowly, knees to hip height.","Swap hands for the second half."],["Leaning toward or away from the bell.","Shrugging the loaded shoulder."],"Obliques (sides of your core), hips, grip"],
+mix:[["25 lb in one hand, 20 lb in the other, arms by your sides.","Stand tall and march slowly, knees to hip height.","Swap hands for the second half."],["Leaning toward the heavier bell.","Shrugging your shoulders."],"Obliques, hips, grip, upper back"],
+gmar:[["Hold the bell by the horns at your chest.","March slowly, knees to hip height.","Keep your ribs down and stand tall."],["Leaning back to balance."],"Lower abs, hip flexors"],
+dead:[["Lie on your back with knees over hips, bent 90 degrees, and the bell held straight over your chest in both hands.","Press your lower back into the floor.","Slowly lower one heel to tap the floor, return, then alternate."],["Lower back lifting off the floor. That means you went too far.","Holding your breath. Exhale as the leg lowers."],"Deep lower abs"],
+hp:[["Lie on your back, press your lower back down, legs long and lifted.","Hold the bell over your chest, then lower it behind your head only as far as your lower back stays down.","Pull it back over your chest."],["Ribs flaring as your arms go overhead.","Lower back arching."],"Abs, lats"],
+bd:[["Start on all fours with a flat back.","Reach your left arm forward and right leg back, long and level.","Pause 2 seconds, return, then alternate."],["Hiking the lifted leg's hip up.","Arching your lower back."],"Deep core, glutes, back muscles"],
+bear:[["Start on all fours, knees an inch off the floor, back flat.","Reach under with one hand and drag the bell to the other side.","Alternate hands."],["Hips rising high or rocking.","Knees touching down."],"Abs, shoulders"],
+spL:[["Lie on your left side, elbow under your shoulder, feet stacked.","Lift your hips into a straight line.","Thread your top arm under your body, then reach it to the ceiling."],["Hips sagging.","Your shoulder sinking toward your ear. Push the floor away."],"Obliques, shoulder"],
+spR:[["Lie on your right side, elbow under your shoulder, feet stacked.","Lift your hips into a straight line.","Thread your top arm under your body, then reach it to the ceiling."],["Hips sagging.","Your shoulder sinking toward your ear. Push the floor away."],"Obliques, shoulder"],
+thru:[["Get into a high plank with feet wide and the bell beside your left hand.","Reach under with your right hand and drag the bell to the right side.","Alternate hands."],["Hips rotating or sagging."],"Abs, anti-rotation core"],
+ham:[["Lie on your back with a band around your right foot, left leg flat.","Raise the right leg straight and pull gently with the band.","Switch legs."],["Bending the knee or lifting your hips."],"Back of the thigh"],
+couch:[["Back knee on a padded floor against a wall or couch, shin up the wall.","Plant your front foot, squeeze your back glute and tuck your tailbone.","Stay tall, then switch."],["Arching your lower back."],"Front of the hip and thigh"],
+pigeon:[["Front shin angled across the mat, back leg straight behind you.","Square your hips and fold forward over the front leg.","Switch sides."],["Any knee pain. If you feel it, do the figure-4 stretch instead."],"Outer hip, glute"],
+f4:[["Lie on your back with your right ankle over your left knee.","Pull your left thigh toward your chest.","Switch sides."],["Lifting your head. Keep your shoulders relaxed."],"Glute of the crossed leg"],
+book:[["Lie on your side, knees stacked at 90 degrees, arms out in front.","Open your top arm across to the other side. Your knees stay together.","Return, then switch sides."],["Knees separating."],"Upper back, chest"],
+child:[["Knees wide, big toes together, sit your hips back.","Walk your hands forward, then over to each side.","Breathe slowly."],[],"Lats, lower back"]};
+
+const W=45,X=40,R=4;
+const blk=(n,s,r,t)=>({n,s,r,t});
+const SETS=[
+[blk("Warm-up",["catcow","wgs","pull","h9090","pry","inch"],1,W),blk("Block A",["swing","gsq","reneg"],R,X),blk("Block B",["cln","lunge","fp"],R,X),blk("Block C",["tguL","tguR","mix"],R,X),blk("Block D",["dead","spL","spR"],R,X),blk("Cool-down",["ham","couch","pigeon","f4","book","child"],1,W)],
+[blk("Warm-up",["catcow","hinge","tn","sqr","gbm","coss"],1,W),blk("Block A",["kbdl","sas","gcoss"],R,X),blk("Block B",["slL","slR","reneg"],R,X),blk("Block C",["wmL","wmR","gmar"],R,X),blk("Block D",["hp","bd","bear"],R,X),blk("Cool-down",["ham","frog","f4","tn","child","book"],1,W)],
+[blk("Warm-up",["wgs","coss","wpull","tn","gbm","inch"],1,W),blk("Block A",["swing","gcoss","thru"],R,X),blk("Block B",["cln","gsq","fp"],R,X),blk("Block C",["tguL","tguR","sm"],R,X),blk("Block D",["spL","spR","hp"],R,X),blk("Cool-down",["couch","pigeon","book","ham","frog","child"],1,W)]];
+
+/* 3D poses: joint angles in degrees. Figure faces +z. L = figure's left.
+   rx/ry/rz whole body; sp,cp lower/upper spine bend; st chest twist; ss side bend; hd head nod
+   h hip flex, a hip out, i hip rotate, k knee; s shoulder raise forward, b raise sideways, t arm twist, e elbow */
+const o=(...a)=>Object.assign({},...a);
+const QD={rx:75,sL:75,sR:75,hL:75,hR:75,kL:90,kR:90};
+const GOB={sL:40,sR:40,eL:120,eR:120,bL:-15,bR:15};
+const PLK={rx:66,sL:66,sR:66};
+const SQB={rx:25,hL:120,hR:120,kL:120,kR:120,aL:25,aR:-25};
+const DBG={rx:-90,sL:90,sR:90,bL:-8,bR:8,hL:90,hR:90,kL:90,kR:90};
+const GBR={rx:-110,hL:10,hR:10,kL:100,kR:100,sL:-20,sR:-20};
+const T=[{rx:-90,sR:90,hR:45,kR:100,aL:30,bL:45},{rx:-55,sR:125,sL:-10,bL:40,eL:80,hL:35,aL:25,hR:80,kR:100},{rx:-30,sR:150,sL:-20,bL:30,hL:60,aL:25,hR:105,kR:100},{rx:-10,sR:170,sL:-25,bL:25,hL:-10,aL:20,hR:40,kR:90},{sR:180,hR:90,kR:90,kL:90},{sR:180}];
+const SW=[{rx:55,hL:70,hR:70,kL:25,kR:25,sL:25,sR:25,bL:-10,bR:10},{rx:-4,sL:90,sR:90,bL:-8,bR:8}];
+const CS=[{rx:15,hL:70,aL:45,kL:120,aR:-60},{rx:15,hR:70,aR:-45,kR:120,aL:60}];
+const MAR=b=>[b,o(b,{hL:90,kL:90}),b,o(b,{hR:90,kR:90})];
+const PZ={
+catcow:{k:[o(QD,{sp:-15,cp:15,hd:35}),o(QD,{sp:12,cp:-12,hd:-30})],s:1.4,cam:75},
+wgs:{k:[{rx:45,hR:135,kR:95,hL:-20,kL:10,sL:45,sR:25,eR:60},{rx:45,hR:135,kR:95,hL:-20,kL:10,sL:50,st:-50,bR:-125}],s:1.4,cam:-55},
+pull:{k:[{sL:90,sR:90},{bL:88,bR:-88}],x:"band",cam:20},
+wpull:{k:[{sL:90,sR:90},{bL:45,bR:-45,eL:100,eR:100,tL:70,tR:-70}],x:"band",cam:15},
+h9090:{k:[{hL:90,aL:35,iL:90,kL:90,aR:-75,kR:90,sL:-30,sR:-30},{hR:90,aR:-35,iR:-90,kR:90,aL:75,kL:90,sL:-30,sR:-30}],s:1.6,cam:10,el:30},
+pry:{k:[o(SQB,GOB),o(SQB,GOB,{rz:-8,aL:32,aR:-18})],w:"C",s:1.3,cam:35},
+inch:{k:[{rx:110,hL:110,hR:110,sL:150,sR:150},PLK,{rx:84,sL:5,sR:5,bL:30,bR:-30,eL:90,eR:90},PLK],s:1.1,cam:75},
+swing:{k:SW,w:"C",s:.7,cam:70},
+sas:{k:[o(SW[0],{sL:-10,bL:0}),o(SW[1],{sL:-10,bL:0})],w:"R",s:.7,cam:70},
+gsq:{k:[GOB,o(SQB,GOB)],w:"C",s:1.1,cam:35},
+reneg:{k:[o(PLK,{aL:8,aR:-8}),o(PLK,{aL:8,aR:-8,sR:0,eR:95})],w:"R",cam:55},
+cln:{k:[{bR:-5},{sR:15,bR:-10,eR:140}],w:"R",s:.8,cam:45},
+lunge:{k:[GOB,o(GOB,{hR:95,kR:90,hL:-15,kL:100})],w:"C",s:1.1,cam:70},
+fp:{k:[{rx:-90,hL:45,hR:45,kL:100,kR:100,bL:-40,bR:-55,eR:90},{rx:-90,hL:45,hR:45,kL:100,kR:100,bL:-40,sR:90,bR:-5}],w:"R",cam:40,el:30},
+tguL:{k:[...T,T[4],T[3],T[2],T[1]],w:"R",s:1.2,cam:30,el:20},
+mix:{k:MAR({bL:5,bR:-5}),w:"B",cam:40},
+sm:{k:MAR({}),w:"R",cam:40},
+gmar:{k:MAR(GOB),w:"C",cam:40},
+dead:{k:[DBG,o(DBG,{hR:15,kR:10}),DBG,o(DBG,{hL:15,kL:10})],w:"C",cam:60,el:25},
+hp:{k:[{rx:-90,hL:25,hR:25,hd:20,sL:90,sR:90,bL:-8,bR:8},{rx:-90,hL:25,hR:25,hd:20,sL:175,sR:175,bL:-8,bR:8}],w:"C",s:1.3,cam:70,el:25},
+spL:{k:[{rz:-78,bL:78,eL:90,bR:-100},{rz:-78,bL:78,eL:90,sR:60,bR:40,st:20}],s:1.3,cam:5},
+spR:{k:[{rz:78,bR:-78,eR:90,bL:100},{rz:78,bR:-78,eR:90,sL:60,bL:-40,st:-20}],s:1.3,cam:-5},
+thru:{k:[PLK,o(PLK,{bR:30})],w:"R",cam:40},
+ham:{k:[{rx:-90,hR:85,sL:70,sR:70,eL:30,eR:30},{rx:-90,hR:100,sL:80,sR:80,eL:45,eR:45}],x:"bandF",s:1.6,cam:80,el:20},
+couch:{k:[{rx:-5,hL:-10,kL:160,hR:90,kR:90,sL:40,sR:40,eL:30,eR:30},{rx:-5,hL:-22,kL:160,hR:95,kR:95,sL:40,sR:40,eL:30,eR:30}],s:1.8,cam:75},
+pigeon:{k:[{hR:90,aR:-30,iR:-90,kR:90,hL:-90,bL:20,bR:-20},{rx:65,hR:155,aR:-30,iR:-90,kR:90,hL:-25,sL:150,sR:150}],s:1.8,cam:55,el:25},
+f4:{k:[{rx:-90,hL:90,kL:90,hR:70,aR:-50,iR:60,kR:90,sL:80,sR:80,eL:40,eR:40},{rx:-90,hL:110,kL:90,hR:90,aR:-50,iR:60,kR:90,sL:90,sR:90,eL:60,eR:60}],s:1.8,cam:50,el:30},
+book:{k:[{rz:-90,hL:90,hR:90,kL:90,kR:90,sL:90,sR:90},{rz:-90,hL:90,hR:90,kL:90,kR:90,sL:90,st:-60,sR:20,bR:-120}],s:1.6,cam:0,el:45},
+child:{k:[{rx:112,hL:178,hR:178,kL:160,kR:160,sL:195,sR:195,aL:12,aR:-12},{rx:105,hL:172,hR:172,kL:160,kR:160,sL:195,sR:195,aL:12,aR:-12,rz:6}],s:1.8,cam:55,el:35},
+frog:{k:[o(QD,{aL:40,aR:-40,iL:-40,iR:40,sL:30,sR:30,eL:60,eR:60,rx:80}),o(QD,{aL:40,aR:-40,iL:-40,iR:40,sL:50,sR:50,eL:60,eR:60,rx:80,hL:100,hR:100})],s:1.6,cam:35,el:30},
+hinge:{k:[{bL:30,bR:-30,eL:100,eR:100},{rx:50,hL:60,hR:60,kL:20,kR:20,bL:30,bR:-30,eL:100,eR:100}],cam:70},
+tn:{k:[o(QD,{sR:75,bR:45,st:30,hd:20}),o(QD,{st:-50,sR:30,bR:-100,hd:-10})],s:1.4,cam:30},
+sqr:{k:[o(SQB,{sL:80,sR:170,st:-15}),o(SQB,{sR:80,sL:170,st:15})],s:1.4,cam:20},
+gbm:{k:[o(GBR,{hL:60,kL:90}),GBR,o(GBR,{hR:60,kR:90}),GBR],cam:70,el:20},
+coss:{k:CS.map(p=>o(p,{sL:80,sR:80})),s:1.4,cam:0},
+gcoss:{k:CS.map(p=>o(p,GOB)),w:"C",s:1.4,cam:0},
+kbdl:{k:[{rx:55,hL:75,hR:75,kL:40,kR:40,sL:55,sR:55,bL:-8,bR:8},{bL:-8,bR:8}],w:"C",cam:70},
+slL:{k:[{},{rx:80,hL:80,kL:15,sL:80,sR:80}],w:"R",s:1.4,cam:70},
+slR:{k:[{},{rx:80,hR:80,kR:15,sL:80,sR:80}],w:"L",s:1.4,cam:-70},
+wmL:{k:[{aL:15,aR:-15,bL:175},{aL:15,aR:-15,ss:65,bL:115,bR:-40}],w:"L",s:1.5,cam:0},
+wmR:{k:[{aL:15,aR:-15,bR:-175},{aL:15,aR:-15,ss:-65,bR:-115,bL:40}],w:"R",s:1.5,cam:0},
+bd:{k:[o(QD,{sL:165,hR:-15,kR:0}),QD,o(QD,{sR:165,hL:-15,kL:0}),QD],s:1.1,cam:40},
+bear:{k:[o(QD,{kL:85,kR:85}),o(QD,{kL:85,kR:85,sR:75,bR:35,eR:20})],w:"R",cam:40}};
+PZ.tguR=PZ.tguL;
+
+const $=id=>document.getElementById(id);
+const fmt=s=>Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0");
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const D2R=Math.PI/180,AC=0xff5a36;
+let G=null;
+function poseAt(key,t){const z=PZ[key];const n=z.k.length,d=z.s||1;const ph=(t/d)%n,a=Math.floor(ph);
+let f=reduce?0:Math.min(1,Math.max(0,(ph-a-.15)/.7));f=.5-.5*Math.cos(Math.PI*f);
+const A=z.k[a],B=z.k[(a+1)%n],out={};for(const k of new Set([...Object.keys(A),...Object.keys(B)]))out[k]=(A[k]||0)+((B[k]||0)-(A[k]||0))*f;return out}
+function init3d(){if(!window.THREE)return null;const T=THREE;
+const host=$("pose");const ren=new T.WebGLRenderer({antialias:true,alpha:true});ren.setPixelRatio(Math.min(2,devicePixelRatio));ren.shadowMap.enabled=true;ren.shadowMap.type=T.PCFSoftShadowMap;host.prepend(ren.domElement);
+const sc=new T.Scene();const cam=new T.PerspectiveCamera(34,1,.1,50);
+sc.add(new T.HemisphereLight(0xffffff,0x444444,.75));const dl=new T.DirectionalLight(0xffffff,.8);dl.position.set(1.5,4,2.5);dl.castShadow=true;dl.shadow.mapSize.set(1024,1024);Object.assign(dl.shadow.camera,{left:-2,right:2,top:2,bottom:-2});sc.add(dl);
+const floor=new T.Mesh(new T.CircleGeometry(2.2,48),new T.MeshStandardMaterial({color:0x2e3034,roughness:1}));floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;sc.add(floor);
+const matt=new T.Mesh(new T.PlaneGeometry(.75,1.9),new T.MeshStandardMaterial({color:0x5a3a33,roughness:1}));matt.rotation.x=-Math.PI/2;matt.position.y=.002;matt.receiveShadow=true;sc.add(matt);
+const skin=new T.MeshStandardMaterial({color:0xe9e7e2,roughness:.55}),skinL=new T.MeshStandardMaterial({color:0xa9a7a2,roughness:.6}),jm=new T.MeshStandardMaterial({color:AC,roughness:.4}),bm=new T.MeshStandardMaterial({color:0x2a2a2a,roughness:.35,metalness:.3});
+const root=new T.Group();sc.add(root);const pts=[];const joints=[];
+const cyl=(len,r,m)=>{const c=new T.Mesh(new T.CylinderGeometry(r,r*.85,len,14),m);c.castShadow=true;return c};
+const ball=(r,m)=>{const b=new T.Mesh(new T.SphereGeometry(r,16,12),m);b.castShadow=true;return b};
+function bone(parent,pos,len,r,m,up){const g=new T.Group();g.position.set(...pos);g.rotation.order="XZY";parent.add(g);const c=cyl(len,r,m);c.position.y=(up?1:-1)*len/2;g.add(c);const end=new T.Group();end.position.y=(up?1:-1)*len;g.add(end);return{g,end}}
+const pel=new T.Mesh(new T.BoxGeometry(.3,.14,.17),skin);pel.castShadow=true;root.add(pel);
+const sp=bone(root,[0,.04,0],.24,.1,skin,1),ch=bone(sp.end,[0,0,0],.24,.12,skin,1);
+const shb=cyl(.4,.06,skin);shb.rotation.z=Math.PI/2;ch.end.add(shb);
+const head=new T.Group();head.rotation.order="XZY";ch.end.add(head);const nk=cyl(.1,.045,skin);nk.position.y=.05;head.add(nk);const hb=ball(.105,skin);hb.position.y=.17;head.add(hb);const nose=ball(.03,jm);nose.position.set(0,.17,.1);head.add(nose);
+const arm=(sx,m)=>{const u=bone(ch.end,[sx*.2,-.02,0],.29,.045,m),f=bone(u.end,[0,0,0],.26,.038,m);const hd=ball(.045,m);f.end.add(hd);[u.g,u.end,f.end].forEach(j=>{const b=ball(.04,jm);j.add(b)});pts.push(f.end,u.end);return{u,f}};
+const leg=(sx,m)=>{const th=bone(root,[sx*.1,-.05,0],.43,.065,m),sh=bone(th.end,[0,0,0],.43,.05,m);const ft=new T.Mesh(new T.BoxGeometry(.08,.05,.22),m);ft.position.set(0,-.02,.06);ft.castShadow=true;sh.end.add(ft);const toe=new T.Group();toe.position.set(0,-.04,.17);sh.end.add(toe);const heel=new T.Group();heel.position.set(0,-.04,-.05);sh.end.add(heel);[th.g,th.end,sh.end].forEach(j=>{const b=ball(.045,jm);j.add(b)});pts.push(toe,heel,th.end);return{th,sh}};
+const aL=arm(1,skinL),aR=arm(-1,skin),lL=leg(1,skinL),lR=leg(-1,skin);
+const seat=new T.Group();seat.position.y=-.08;root.add(seat);const crown=new T.Group();crown.position.y=.28;head.add(crown);const chin=new T.Group();chin.position.set(0,.08,.08);head.add(chin);pts.push(seat,crown,chin,ch.end);
+const mkBell=()=>{const g=new T.Group();const b=ball(.075,bm);b.position.y=-.1;g.add(b);const h=new T.Mesh(new T.TorusGeometry(.045,.012,8,20,Math.PI*1.25),bm);h.rotation.z=-Math.PI*.125;h.position.y=-.03;g.add(h);g.visible=false;sc.add(g);return g};
+const bells=[mkBell(),mkBell()];
+const bandM=new T.LineBasicMaterial({color:AC,linewidth:2});const bandG=new T.BufferGeometry().setFromPoints([new T.Vector3(),new T.Vector3()]);const band=new T.Line(bandG,bandM);sc.add(band);
+const v=new T.Vector3(),w=new T.Vector3(),tg=new T.Vector3(0,.6,0);
+function apply(p,key){const z=PZ[key],g=k=>(p[k]||0)*D2R;
+root.position.set(0,0,0);root.rotation.set(g("rx"),g("ry"),g("rz"));
+sp.g.rotation.set(g("sp"),0,g("ss"));ch.g.rotation.set(g("cp"),g("st"),0);head.rotation.x=g("hd");
+lL.th.g.rotation.set(-g("hL"),g("iL"),g("aL"));lR.th.g.rotation.set(-g("hR"),g("iR"),g("aR"));lL.sh.g.rotation.x=g("kL");lR.sh.g.rotation.x=g("kR");
+aL.u.g.rotation.set(-g("sL"),g("tL"),g("bL"));aR.u.g.rotation.set(-g("sR"),g("tR"),g("bR"));aL.f.g.rotation.x=-g("eL");aR.f.g.rotation.x=-g("eR");
+root.updateMatrixWorld(true);
+const hL=aL.f.end.getWorldPosition(new T.Vector3()),hR=aR.f.end.getWorldPosition(new T.Vector3());
+const bp=[];if(z.w==="R")bp.push(hR);if(z.w==="L")bp.push(hL);if(z.w==="B")bp.push(hL,hR);if(z.w==="C")bp.push(hL.clone().add(hR).multiplyScalar(.5));
+let mn=1e9,box=new T.Box3();for(const q of pts){q.getWorldPosition(v);mn=Math.min(mn,v.y);box.expandByPoint(v)}for(const b of bp)mn=Math.min(mn,b.y-.18);
+const dy=-mn+.045;root.position.y=dy;root.updateMatrixWorld(true);
+bells.forEach((b,j)=>{b.visible=j<bp.length;if(b.visible)b.position.copy(bp[j]).setY(bp[j].y+dy)});
+band.visible=!!z.x;if(z.x){const a=z.x==="band"?hL:hR;const b2=z.x==="band"?hR:lR.sh.end.getWorldPosition(new T.Vector3());bandG.setFromPoints([a.clone().setY(a.y+dy),b2.clone().setY(z.x==="band"?b2.y+dy:b2.y)]);}
+box.min.y+=dy;box.max.y+=dy;return box}
+let yaw=null,drag=null,mode="auto",camYaw=40;
+host.addEventListener("pointerdown",e=>{if(e.target.closest("button"))return;drag={x:e.clientX,y:camYaw};mode="drag";host.setPointerCapture(e.pointerId);$("hint").style.opacity=0});
+host.addEventListener("pointermove",e=>{if(drag)camYaw=drag.y-(e.clientX-drag.x)*.5});
+host.addEventListener("pointerup",()=>drag=null);
+host.querySelector(".view").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;mode=b.dataset.v;if(mode==="front")camYaw=0;if(mode==="side")camYaw=90});
+const thumbR=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});thumbR.setSize(128,116);thumbR.shadowMap.enabled=true;const tcam=new T.PerspectiveCamera(34,128/116,.1,50);
+function place(c,box,yawDeg,el,size){const ctr=box.getCenter(new T.Vector3());const sz=box.getSize(new T.Vector3());const r=Math.max(sz.x,sz.y,sz.z,1.1)*.5;const dist=r/Math.tan(17*D2R)*1.25;
+const y=yawDeg*D2R,e=el*D2R;c.position.set(ctr.x+Math.sin(y)*Math.cos(e)*dist,ctr.y+Math.sin(e)*dist,ctr.z+Math.cos(y)*Math.cos(e)*dist);c.lookAt(ctr);return ctr}
+const thumbs={};
+function thumb(key){if(thumbs[key])return thumbs[key];const z=PZ[key];const p=poseAt(key,(z.s||1)*(z.k.length>1?1:0));const box=apply(p,key);place(tcam,box,z.cam??40,z.el??15);thumbR.render(sc,tcam);thumbs[key]=thumbR.domElement.toDataURL("image/png");return thumbs[key]}
+let ctrS=new T.Vector3(0,.6,0),distS=3.6;
+function frame(key,t){const z=PZ[key];const p=poseAt(key,t);const box=apply(p,key);
+const W2=host.clientWidth,H2=host.clientHeight;if(ren.domElement.width!==Math.round(W2*ren.getPixelRatio())||ren.domElement.height!==Math.round(H2*ren.getPixelRatio())){ren.setSize(W2,H2,false);cam.aspect=W2/H2;cam.updateProjectionMatrix()}
+const base=z.cam??40;let y=camYaw;if(mode==="auto")y=base+(reduce?0:Math.sin(t*.4)*20);camYaw=mode==="auto"?y:camYaw;
+const ctr=box.getCenter(new T.Vector3());ctrS.lerp(ctr,.08);const sz=box.getSize(new T.Vector3());const r=Math.max(sz.x,sz.y,sz.z,1.2)*.5;distS+=((r/Math.tan(17*D2R)*1.3/Math.min(1,cam.aspect))-distS)*.08;
+const e=(z.el??15)*D2R,yr=y*D2R;cam.position.set(ctrS.x+Math.sin(yr)*Math.cos(e)*distS,ctrS.y+Math.sin(e)*distS,ctrS.z+Math.cos(yr)*Math.cos(e)*distS);cam.lookAt(ctrS);
+ren.render(sc,cam)}
+return{frame,thumb,setMode:m=>{mode=m}}}
+try{G=init3d()}catch(e){G=null}
+
+
+let si=0,B,order=[],cur=0,figKey="catcow";
+const info=b=>b.r>1?`${b.r} rounds · 30 s rest between rounds`:b.n==="Warm-up"?"1 round, flow through":"1 round, hold each";
+
+const VID={swing:"bDCeXbMJVNs",sas:"5i_xp1vtkc4",kbdl:"-N4NjwW7bGA",gsq:"7-80HiXX1K8",pry:"i8YBz2rlwXU",gcoss:"rSaWYv37zzE",cln:"rndZDA3vUnU",reneg:"6rWeJh_e2jA",lunge:"niq8QoGEXfE",fp:"P_ijh09h23s",slL:"k83AIfjDbnI",slR:"k83AIfjDbnI",tguL:"06fs0BdJTug",tguR:"06fs0BdJTug",wmL:"v2bQSl57z2o",wmR:"v2bQSl57z2o",sm:"0skIA3bzB54",mix:"SXf6ePnQMJ8",gmar:"WB8St2oIrzI",dead:"Sa7msHujL3M",hp:"JKQMQvf6LpM",bd:"KA0ekfSePrQ",bear:"vyn5fkboQYg",spL:"q4VW3TXjFNA",spR:"q4VW3TXjFNA",thru:"uWn2uvYl-lY",catcow:"1Y0YjXS9sKI",wgs:"-CiWQ2IvY34",pull:"54d4TFnM2Z8",wpull:"mHWlgqPvyxI",h9090:"HUZimFZJZWU",gbm:"RESEoAnLEmk",sqr:"vlizhxKrgck",hinge:"z9h8Kjvwn70",coss:"6JKXuqmAYRI",tn:"ajI2-BV4h3o",frog:"aDpfBeXb5PU",inch:"IwnEoy_FnqI",ham:"8rGskUXQZU0",couch:"-rsIS-wl-ig",pigeon:"XwI8xIKEe-o",f4:"vDBG5ThaCFM",book:"fs8jrSgfcZo",child:"YTAwpiX2Dsg"};
+const KB=/swing|deadlift|Goblet|clean|Plank row|Floor press|Single-leg|Turkish|Windmill|march|Dead bug|Hollow|Bear|pull-through/i;
+function build(n){si=n;B=SETS[si];order=[];B.forEach((b,bi)=>b.s.forEach((k,j)=>order.push({bi,j,k})));
+document.querySelectorAll("#tabs button").forEach((b,j)=>b.setAttribute("aria-pressed",j===si));
+$("list").innerHTML=B.map((b,bi)=>`<div class="card"><h3>${b.n}<small>${info(b)}</small></h3>${b.s.map((k,j)=>`<button class="row" data-b="${bi}" data-j="${j}"><img class="th" data-k="${k}" alt=""><div><b>${E[k][0]}</b><span>${REP[k]}</span></div><em>${E[k][1]}</em></button>`).join("")}</div>`).join("");
+document.querySelectorAll(".th").forEach(im=>{im.src="https://i.ytimg.com/vi/"+VID[im.dataset.k]+"/mqdefault.jpg"});if(G){const imgs=[...document.querySelectorAll(".th")];let n2=0;const step=()=>{const im=imgs[n2++];if(!im)return;try{im.src=G.thumb(im.dataset.k)}catch(e){}setTimeout(step,0)};setTimeout(step,50)}
+try{localStorage.setItem("dawn-set",si)}catch(e){}show(0)}
+function show(n){cur=Math.max(0,Math.min(order.length-1,n));const o2=order[cur],b=B[o2.bi],e=E[o2.k],t=TIPS[o2.k];figKey=o2.k;G&&G.setMode("auto");
+$("blk").textContent=`${b.n} · ${o2.j+1} of ${b.s.length}`+(b.r>1?` · ${b.r} rounds`:"");
+$("ex").textContent=e[0];$("reps").textContent=REP[o2.k];$("wt").textContent=e[1];
+$("tips").innerHTML=`<h4>How to do it</h4><ul class="do">${t[0].map(x=>`<li>${x}</li>`).join("")}</ul>`+(t[1].length?`<h4>Common mistakes</h4><ul class="no">${t[1].map(x=>`<li>${x}</li>`).join("")}</ul>`:"")+`<h4>Feel it in</h4><p>${t[2]}</p>`;
+$("demo").href="https://www.youtube.com/watch?v="+VID[o2.k];const src="https://www.youtube-nocookie.com/embed/"+VID[o2.k]+"?rel=0&playsinline=1&modestbranding=1";if($("yt").src!==src)$("yt").src=src;
+$("prev").disabled=cur===0;$("next").textContent=cur===order.length-1?"Done":(order[cur+1].bi!==o2.bi?"Next block ▶":"Next ▶");
+document.querySelectorAll(".row").forEach(r=>r.classList.toggle("on",+r.dataset.b===o2.bi&&+r.dataset.j===o2.j))}
+function loop(ts){const t=reduce?Math.floor(ts/1500)*1.0001:ts/1000;if(G)try{G.frame(figKey,t)}catch(e){}requestAnimationFrame(loop)}
+$("prev").addEventListener("click",()=>show(cur-1));
+$("next").addEventListener("click",()=>{if(cur<order.length-1)show(cur+1)});
+$("tabs").addEventListener("click",ev=>{const t=ev.target.closest("button");if(t)build(+t.dataset.s)});
+$("list").addEventListener("click",ev=>{const t=ev.target.closest(".row");if(!t)return;show(order.findIndex(x=>x.bi===+t.dataset.b&&x.j===+t.dataset.j));scrollTo({top:0,behavior:"smooth"})});
+document.addEventListener("keydown",ev=>{if(ev.key==="ArrowRight")$("next").click();if(ev.key==="ArrowLeft")$("prev").click()});
+let s0=0;try{s0=+(localStorage.getItem("dawn-set")||0)}catch(e){}
+build(s0>=0&&s0<3?s0:0);
+requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>
