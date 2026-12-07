@@ -28,6 +28,11 @@ button{font:inherit;cursor:pointer;color:inherit}button:focus-visible,a:focus-vi
 .tabs{display:flex;gap:8px;margin-bottom:14px}
 .tabs button{flex:1;min-height:46px;border-radius:12px;border:1px solid #3a3c40;background:#26282b;font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:22px}
 .tabs button[aria-pressed=true]{background:var(--chalk);color:#1b1c1e;border-color:var(--chalk)}
+.tv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.tv>div{background:#26282b;border-radius:10px;padding:4px 4px 3px;text-align:center}
+.tv svg{display:block;width:100%;aspect-ratio:1/1}
+.tv span{font-size:12px;color:#9c9ea3}
+.tvl{font-size:12px;color:#8d8f94;margin-top:5px}
 .viewer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(14px,3vw,28px);align-items:start}
 .vid{background:#000;border-radius:14px;overflow:hidden;aspect-ratio:16/9}.vid iframe{width:100%;height:100%;border:0;display:block}
 .pose{background:#26282b;border-radius:14px;position:relative;aspect-ratio:1/1;max-height:440px;overflow:hidden;touch-action:none;cursor:grab}
@@ -55,7 +60,7 @@ button{font:inherit;cursor:pointer;color:inherit}button:focus-visible,a:focus-vi
 <header class="top"><div class="wrap">
 <div class="tabs" id="tabs"><button data-s="0">Set 1</button><button data-s="1">Set 2</button><button data-s="2">Set 3</button></div>
 <div class="viewer">
-<div class="vid"><iframe id="yt" title="Exercise demo" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+<div class="left"><div class="vid"><iframe id="yt" title="Exercise demo" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><div class="tv"><div><svg id="tv0" viewBox="0 0 120 120" aria-label="Front view"></svg><span>Front</span></div><div><svg id="tv1" viewBox="0 0 120 120" aria-label="Side view"></svg><span>Side</span></div><div><svg id="tv2" viewBox="0 0 120 120" aria-label="Top view, from above"></svg><span>Top</span></div></div><div class="tvl">White limbs = right side, gray = left. Orange dots are joints, orange ball is the bell.</div></div>
 <div class="info">
 <div class="blk" id="blk"></div>
 <div class="ex"><span id="ex"></span><span class="pill" id="wt"></span></div>
@@ -79,6 +84,7 @@ button{font:inherit;cursor:pointer;color:inherit}button:focus-visible,a:focus-vi
 </style>
 <main class="wrap"><div class="list" id="list"></div></main>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
 const E={
@@ -304,7 +310,7 @@ const ctr=box.getCenter(new T.Vector3());ctrS.lerp(ctr,.08);const sz=box.getSize
 const e=(z.el??15)*D2R,yr=y*D2R;cam.position.set(ctrS.x+Math.sin(yr)*Math.cos(e)*distS,ctrS.y+Math.sin(e)*distS,ctrS.z+Math.cos(yr)*Math.cos(e)*distS);cam.lookAt(ctrS);
 ren.render(sc,cam)}
 return{frame,thumb,setMode:m=>{mode=m}}}
-try{G=init3d()}catch(e){G=null}
+try{G=$("pose")?init3d():null}catch(e){G=null}
 
 
 let si=0,B,order=[],cur=0,figKey="catcow";
@@ -324,6 +330,37 @@ $("tips").innerHTML=`<h4>How to do it</h4><ul class="do">${t[0].map(x=>`<li>${x}
 $("demo").href="https://www.youtube.com/watch?v="+VID[o2.k];const src="https://www.youtube-nocookie.com/embed/"+VID[o2.k]+"?rel=0&playsinline=1&modestbranding=1";if($("yt").src!==src)$("yt").src=src;
 $("prev").disabled=cur===0;$("next").textContent=cur===order.length-1?"Done":(order[cur+1].bi!==o2.bi?"Next block ▶":"Next ▶");
 document.querySelectorAll(".row").forEach(r=>r.classList.toggle("on",+r.dataset.b===o2.bi&&+r.dataset.j===o2.j))}
+const TV=(()=>{if(!window.THREE)return null;const T=THREE;
+const root=new T.Object3D();const mk=(p,pos)=>{const g=new T.Object3D();g.position.set(...pos);g.rotation.order="XZY";p.add(g);return g};
+const sp=mk(root,[0,.04,0]),spE=mk(sp,[0,.24,0]),ch=mk(spE,[0,0,0]),chE=mk(ch,[0,.24,0]),hd=mk(chE,[0,0,0]),hc=mk(hd,[0,.17,0]);
+const arm=sx=>{const u=mk(chE,[sx*.2,-.02,0]),e=mk(u,[0,-.29,0]),f=mk(e,[0,0,0]),w=mk(f,[0,-.26,0]);return{u,e,f,w}};
+const leg=sx=>{const t=mk(root,[sx*.1,-.05,0]),k=mk(t,[0,-.43,0]),s=mk(k,[0,0,0]),a=mk(s,[0,-.43,0]),toe=mk(a,[0,-.04,.17]);return{t,k,s,a,toe}};
+const S={L:{a:arm(1),l:leg(1)},R:{a:arm(-1),l:leg(-1)}};
+function joints(p){const g=k=>(p[k]||0)*D2R;root.rotation.set(g("rx"),g("ry"),g("rz"));sp.rotation.set(g("sp"),0,g("ss"));ch.rotation.set(g("cp"),g("st"),0);hd.rotation.x=g("hd");
+for(const s of["L","R"]){const o=S[s];o.l.t.rotation.set(-g("h"+s),g("i"+s),g("a"+s));o.l.s.rotation.x=g("k"+s);o.a.u.rotation.set(-g("s"+s),g("t"+s),g("b"+s));o.a.f.rotation.x=-g("e"+s)}
+root.updateMatrixWorld(true);const W=o=>o.getWorldPosition(new T.Vector3());const P={pel:W(root),mid:W(spE),neck:W(chE),head:W(hc)};
+for(const s of["L","R"]){const o=S[s];P["sh"+s]=W(o.a.u);P["el"+s]=W(o.a.e);P["wr"+s]=W(o.a.w);P["hp"+s]=W(o.l.t);P["kn"+s]=W(o.l.k);P["an"+s]=W(o.l.a);P["to"+s]=W(o.l.toe)}
+let mn=Infinity;for(const k in P)mn=Math.min(mn,k==="head"?P[k].y-.1:P[k].y);for(const k in P)P[k].y-=mn;return P}
+const views=[["Front",v=>[v.x,v.y]],["Side",v=>[v.z,v.y]],["Top",v=>[v.x,-v.z]]];
+const box={};function bounds(key){if(box[key])return box[key];const b=views.map(()=>({u0:1e9,u1:-1e9,v0:1e9,v1:-1e9}));
+for(const k of PZ[key].k){const P=joints(k);for(const n in P)views.forEach(([_,f],i)=>{const[u,v]=f(P[n]);const r=n==="head"?.1:0;b[i].u0=Math.min(b[i].u0,u-r);b[i].u1=Math.max(b[i].u1,u+r);b[i].v0=Math.min(b[i].v0,v-r);b[i].v1=Math.max(b[i].v1,v+r)})}
+return box[key]=b}
+const LIM=[["neck","head"],["pel","mid"],["mid","neck"],["shL","shR"],["hpL","hpR"]],SIDE=s=>[["sh"+s,"el"+s],["el"+s,"wr"+s],["hp"+s,"kn"+s],["kn"+s,"an"+s],["an"+s,"to"+s]];
+function draw(svgs,key,t){const z=PZ[key];if(!z)return;const P=joints(poseAt(key,t)),B=bounds(key);
+const bells=z.w==="R"?[P.wrR]:z.w==="L"?[P.wrL]:z.w==="B"?[P.wrL,P.wrR]:z.w==="C"?[P.wrL.clone().add(P.wrR).multiplyScalar(.5)]:[];
+views.forEach(([name,f],i)=>{const svg=svgs[i];if(!svg)return;const Wd=120,Ht=120,pad=10,b=B[i];const ru=Math.max(b.u1-b.u0,.9),rv=Math.max(b.v1-b.v0,.9),s=Math.min((Wd-2*pad)/ru,(Ht-2*pad)/rv);
+const cu=(b.u0+b.u1)/2,top=i===2,cv=(b.v0+b.v1)/2;const M=v=>{const[u,w]=f(v);return[Wd/2+(u-cu)*s,top?Ht/2-(w-cv)*s:Ht-pad-(w-Math.min(b.v0,0))*s]};
+const ln=(a,c,col,wd)=>{const p=M(P[a]),q=M(P[c]);return`<line x1="${p[0].toFixed(1)}" y1="${p[1].toFixed(1)}" x2="${q[0].toFixed(1)}" y2="${q[1].toFixed(1)}" stroke="${col}" stroke-width="${wd}" stroke-linecap="round"/>`};
+let o="";if(!top){const gy=M(new T.Vector3(0,0,0))[1];o+=`<line x1="4" y1="${gy.toFixed(1)}" x2="116" y2="${gy.toFixed(1)}" stroke="#55575c" stroke-width="1.5"/>`}
+o+=SIDE("L").map(([a,c])=>ln(a,c,"#7d7f84",3.2)).join("")+LIM.map(([a,c])=>ln(a,c,"#f1efe9",3.6)).join("")+SIDE("R").map(([a,c])=>ln(a,c,"#f1efe9",3.2)).join("");
+for(const n of["shL","shR","elL","elR","wrL","wrR","hpL","hpR","knL","knR","anL","anR"]){const p=M(P[n]);o+=`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="2.2" fill="#ff5a36"/>`}
+const h=M(P.head);o+=`<circle cx="${h[0].toFixed(1)}" cy="${h[1].toFixed(1)}" r="${(.1*s).toFixed(1)}" fill="#f1efe9"/>`;
+for(const bl of bells){const p=M(top?bl:bl.clone().setY(bl.y-.1));o+=`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${Math.max(3,.075*s).toFixed(1)}" fill="#ff5a36" stroke="#1d1e20" stroke-width="1"/>`}
+svg.innerHTML=o})}
+return{draw}})();
+const tvSvgs=[0,1,2].map(i=>document.getElementById("tv"+i));
+function tvLoop(ts){if(TV&&ts-(tvLoop.l||0)>33){tvLoop.l=ts;try{TV.draw(tvSvgs,figKey,reduce?Math.floor(ts/1500)*1.0001:ts/1000)}catch(e){}}requestAnimationFrame(tvLoop)}
+requestAnimationFrame(tvLoop);
 function loop(ts){const t=reduce?Math.floor(ts/1500)*1.0001:ts/1000;if(G)try{G.frame(figKey,t)}catch(e){}requestAnimationFrame(loop)}
 $("prev").addEventListener("click",()=>show(cur-1));
 $("next").addEventListener("click",()=>{if(cur<order.length-1)show(cur+1)});
