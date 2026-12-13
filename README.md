@@ -14,7 +14,7 @@ Three full-body sets built for a small room and a few kettlebells. Each set has 
 
 Rotate Set 1, 2, 3 so each one comes back about every 10 days.
 
-The **Full Body Burn** tab is a separate routine, based on [this Instagram post](https://www.instagram.com/p/DfsZoFnxWw2/): 12 moves back to back (rows, cleans, swings, high pulls, American swings, goblet thrusters, push presses, push-ups, then kneeling around-the-worlds, wood chops, curls and tricep extensions), 8 reps each with a 25 lb bell (15 lb for the kneeling moves). Start with 3 rounds and build to 4, resting 60 to 90 seconds between rounds. All moves are done with both hands on one bell. Focus buttons don't change it. Moves overlap between sets on purpose: you get better at the core lifts while the rest stays fresh.
+The **Full Body Burn** tab is a separate routine, based on [this Instagram post](https://www.instagram.com/p/DfsZoFnxWw2/): 12 moves back to back (rows, cleans, swings, high pulls, American swings, goblet thrusters, push presses, push-ups, then kneeling around-the-worlds, wood chops, curls and tricep extensions), 8 reps each with a 25 lb bell (15 lb for the kneeling moves). Start with 3 rounds and build to 4, resting 60 to 90 seconds between rounds. All moves are done with both hands on one bell. After the rounds comes a one-pass abs finisher: kettlebell leg raises and crunches (10 each), side plank and plank (1 min each), shoulder taps, mountain climbers and side mountain climbers. Warm-up and cool-down are kept short. Focus buttons don't change it. Moves overlap between sets on purpose: you get better at the core lifts while the rest stays fresh.
 
 ## How to use it
 
