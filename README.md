@@ -12,11 +12,13 @@ Three full-body sets built for a small room and a few kettlebells. Each set has 
 - **Blocks A to D:** 3 moves each, 4 rounds, 30 seconds rest between rounds
 - **Cool-down:** 6 stretches, one pass
 
-Rotate Set 1, 2, 3 so each one comes back about every 10 days. Moves overlap between sets on purpose: you get better at the core lifts while the rest stays fresh.
+Rotate Set 1, 2, 3 so each one comes back about every 10 days.
+
+The **Full Body Burn** tab is a separate routine, based on [this Instagram post](https://www.instagram.com/p/DfsZoFnxWw2/): 12 moves back to back (rows, cleans, swings, high pulls, American swings, goblet thrusters, push presses, push-ups, then kneeling around-the-worlds, wood chops, curls and tricep extensions), 8 reps each with a 25 lb bell (15 lb for the kneeling moves). Start with 3 rounds and build to 4, resting 60 to 90 seconds between rounds. Single-arm moves switch hands each round. Focus buttons don't change it. Moves overlap between sets on purpose: you get better at the core lifts while the rest stays fresh.
 
 ## How to use it
 
-1. Pick **Set 1, 2 or 3** at the top.
+1. Pick **Set 1, 2, 3** or **Full Body Burn** at the top.
 2. Optional: pick a **Focus** (core, shoulders, legs, back, obliques, mobility). You can combine them. The app swaps moves in every block, the warm-up and the cool-down toward that focus and tags them "your focus". **Balanced** goes back to the default.
 3. Tap **Next** to move through the workout. Tap any move in the list to jump to it.
 4. Each move shows the reps, the weight, how to do it, common mistakes, where you should feel it, a demo video, and Front / Side / Top diagrams.

@@ -30,6 +30,8 @@ button{font:inherit;cursor:pointer;color:inherit}button:focus-visible,a:focus-vi
 .focus button{min-height:36px;border-radius:999px;border:1px solid #3a3c40;background:#26282b;color:#d7d6d1;padding:0 12px;font-size:14px;font-weight:600}
 .focus button[aria-pressed=true]{background:#ff5a36;border-color:#ff5a36;color:#1b1c1e}
 .fx{font-style:normal;font-size:11px;font-weight:700;color:#ff5a36;background:#ff5a3622;border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:2px;white-space:nowrap}
+.card h3 .src{display:inline-block;font-family:Inter,sans-serif;font-size:14px;font-weight:600;color:#ff8a6e;margin-top:4px;padding:4px 0}
+.tabs button{min-width:0;line-height:1.05;padding:4px 4px}@media(max-width:600px){.tabs button{font-size:16px}}
 .tabs{display:flex;gap:8px;margin-bottom:14px}
 .tabs button{flex:1;min-height:46px;border-radius:12px;border:1px solid #3a3c40;background:#26282b;font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:22px}
 .tabs button[aria-pressed=true]{background:var(--chalk);color:#1b1c1e;border-color:var(--chalk)}
@@ -64,7 +66,7 @@ button{font:inherit;cursor:pointer;color:inherit}button:focus-visible,a:focus-vi
 </style>
 <header class="top"><div class="wrap">
 <div class="brand"><b>Bell Flow</b><span>50-minute kettlebell sets</span></div>
-<div class="tabs" id="tabs"><button data-s="0">Set 1</button><button data-s="1">Set 2</button><button data-s="2">Set 3</button></div>
+<div class="tabs" id="tabs"><button data-s="0">Set 1</button><button data-s="1">Set 2</button><button data-s="2">Set 3</button><button data-s="3">Full Body Burn</button></div>
 <div class="focus" id="focus"><span>Focus</span><button data-f="">Balanced</button><button data-f="core">More core</button><button data-f="shoulders">More shoulders</button><button data-f="legs">More legs</button><button data-f="back">More back</button><button data-f="obliques">More obliques</button><button data-f="mobility">More mobility</button></div>
 <div class="viewer">
 <div class="left"><div class="vid"><iframe id="yt" title="Exercise demo" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><div class="tv"><div><svg id="tv0" viewBox="0 0 120 120" aria-label="Front view"></svg><span>Front</span></div><div><svg id="tv1" viewBox="0 0 120 120" aria-label="Side view"></svg><span>Side</span></div><div><svg id="tv2" viewBox="0 0 120 120" aria-label="Top view, from above"></svg><span>Top</span></div></div><div class="tvl">White limbs = right side, gray = left. Orange dots are joints, orange ball is the bell. <b style="color:#4cc3ff">Blue dashed lines</b> are form checkpoints.</div></div>
@@ -146,10 +148,15 @@ row:["Single-arm row","25 lb","Staggered stance, flat back, row to your hip."],
 aw:["Kneeling around the world","15 lb","Tall kneel, pass the bell around your waist, hips still."],
 chop:["Half-kneeling wood chop","15 lb","Bell from outside hip up across to the opposite shoulder."],
 rtwist:["Russian twist","15 lb","Lean back with a flat back, rotate the bell side to side."],
-pushup:["Push-ups","Bodyweight","Hands under shoulders, body in one line, chest to fist height."]};
+pushup:["Push-ups","Bodyweight","Hands under shoulders, body in one line, chest to fist height."],
+amswing:["American swing","20 lb","Swing the bell all the way overhead."],
+thruster:["Goblet thruster","20 lb","Goblet squat into an overhead press in one move."],
+ppress:["Single-arm push press","20 lb","Dip with your knees, drive the bell overhead."],
+curl:["Kneeling bicep curl","15 lb","Kneel tall, curl the bell by the horns."],
+tri:["Kneeling tricep extension","15 lb","Kneel tall, press the bell up from behind your head."]};
 const REP={catcow:"8 slow reps",wgs:"4 per side",pull:"15 reps",wpull:"12 reps",h9090:"6 per side",pry:"5 shifts per side",inch:"5 reps",hinge:"10 reps",tn:"5 per side",sqr:"5 per side",gbm:"8 per side",coss:"5 per side",
 swing:"15 reps",gsq:"10 reps",reneg:"6 per side",cln:"5 per side",lunge:"6 per side",fp:"8 per side",tguL:"1 slow rep",tguR:"1 slow rep",mix:"20 steps per hand",dead:"8 per side",spL:"5 reach-throughs",spR:"5 reach-throughs",
-kbdl:"10 reps",sas:"8 per side",gcoss:"4 per side",slL:"6 slow reps",slR:"6 slow reps",wmL:"4 slow reps",wmR:"4 slow reps",gmar:"20 steps",hp:"8 reps",bd:"6 per side",bear:"6 per side",thru:"6 per side",sm:"20 steps per hand",ham:"30 s per side",couch:"30 s per side",pigeon:"30 s per side",f4:"30 s per side",book:"5 per side",child:"45 s",frog:"45 s",halo:"6 each direction",press:"6 per side",hpull:"8 per side",row:"8 per side",aw:"5 each direction",chop:"8 per side",rtwist:"10 per side",pushup:"10 reps"};
+kbdl:"10 reps",sas:"8 per side",gcoss:"4 per side",slL:"6 slow reps",slR:"6 slow reps",wmL:"4 slow reps",wmR:"4 slow reps",gmar:"20 steps",hp:"8 reps",bd:"6 per side",bear:"6 per side",thru:"6 per side",sm:"20 steps per hand",ham:"30 s per side",couch:"30 s per side",pigeon:"30 s per side",f4:"30 s per side",book:"5 per side",child:"45 s",frog:"45 s",halo:"6 each direction",press:"6 per side",hpull:"8 per side",row:"8 per side",aw:"5 each direction",chop:"8 per side",rtwist:"10 per side",pushup:"10 reps",amswing:"10 reps",thruster:"8 reps",ppress:"6 per side",curl:"10 reps",tri:"10 reps"};
 const TIPS={
 catcow:[["Hands under shoulders, knees under hips.","Exhale: tuck your tailbone, push the floor away and round your whole back.","Inhale: let your belly drop and your chest move forward."],["Cranking your neck up or down. Move your spine, and let your head just follow.","Rushing. One full breath per rep."],"Whole spine, between your shoulder blades"],
 wgs:[["Step your right foot outside your right hand into a deep lunge.","Drop your right elbow toward your right instep.","Rotate your right arm up to the ceiling, then switch sides."],["Front knee caving in. Keep it over your toes.","Twisting from your lower back. Turn from your upper back."],"Front of the back hip, groin, upper back"],
@@ -202,6 +209,11 @@ aw:[["Kneel tall on both knees, glutes squeezed, bell in front of your hips.","P
 chop:[["Half-kneel with your left knee down, right foot forward. Hold the bell by the horns beside your left hip.","Brace, then lift it diagonally across your body to above your right shoulder.","Lower along the same line with control. Do all reps, then switch sides."],["Twisting from your lower back or letting your hips turn. Hips face forward, rotation comes from your mid back.","Swinging it fast. Slow and controlled works the obliques."],"Obliques, abs, shoulders"],
 rtwist:[["Sit with knees bent and heels down, bell held at your chest.","Lean back about 45 degrees with a long, flat back.","Rotate your chest and the bell to one side, then the other. Each side counts as one rep."],["Rounding your back and just moving your arms. Turn your ribcage, not only the bell.","Lifting your feet before you can keep a flat back."],"Obliques, abs"],
 pushup:[["Hands just outside your shoulders, feet together, body in one straight line from head to heels.","Squeeze your glutes and brace your abs, then lower until your chest is a fist's height from the floor.","Elbows point back at about 45 degrees, not straight out. Press back up."],["Hips sagging or piking up.","Elbows flaring out to the sides.","Head dropping. Keep your neck long, eyes on the floor just ahead of your hands."],"Chest, triceps, front of the shoulders, abs. Too hard? Do them from your knees or with hands on a couch."],
+amswing:[["Same hike and hip snap as a regular swing.","Let the bell float all the way overhead with straight arms.","Squeeze your glutes and abs at the top, then let it fall back into the hinge."],["Arching your lower back to get it overhead. Ribs down.","Lifting it with your shoulders. Your hips drive it up.","If overhead bothers your neck, stop at eye level instead."],"Glutes, hamstrings, shoulders, core"],
+thruster:[["Hold the bell by the horns at your chest.","Squat down between your heels.","Drive up and use that momentum to press the bell overhead in one smooth move, then bring it back to your chest."],["Pressing before your legs finish the drive.","Leaning back at the top. Ribs down.","Knees caving in at the bottom."],"Quads, glutes, shoulders, core"],
+ppress:[["Clean the bell to the rack: fist under your chin, elbow tucked.","Dip a few inches by bending your knees, chest tall.","Drive up through your legs and punch the bell overhead, then lower it to the rack."],["Dipping by bending forward at the hips. Knees bend, torso stays upright.","The bell drifting forward of your head.","Looking up at the bell. Keep your gaze forward."],"Shoulders, triceps, legs"],
+curl:[["Kneel tall with glutes squeezed, holding the bell by the horns.","Keep your elbows pinned to your sides and curl the bell to your chest.","Lower it slowly, over 2 seconds."],["Swinging your torso or sitting back toward your heels.","Elbows drifting forward."],"Biceps, forearms, core"],
+tri:[["Kneel tall and hold the bell by the horns behind your head, elbows pointing up.","Straighten your arms to raise the bell overhead.","Lower it slowly behind your head again."],["Elbows flaring wide.","Arching your lower back. Ribs down, glutes squeezed.","If it bothers your neck, skip it."],"Triceps, core"],
 child:[["Knees wide, big toes together, sit your hips back.","Walk your hands forward, then over to each side.","Breathe slowly."],[],"Lats, lower back"]};
 
 const W=45,X=40,R=4;
@@ -209,7 +221,9 @@ const blk=(n,s,r,t)=>({n,s,r,t});
 const SETS=[
 [blk("Warm-up",["catcow","wgs","pull","h9090","pry","inch"],1,W),blk("Block A",["swing","gsq","row"],R,X),blk("Block B",["cln","lunge","pushup"],R,X),blk("Block C",["tguL","tguR","mix"],R,X),blk("Block D",["dead","spL","spR"],R,X),blk("Cool-down",["ham","couch","pigeon","f4","book","child"],1,W)],
 [blk("Warm-up",["catcow","hinge","tn","sqr","gbm","coss"],1,W),blk("Block A",["kbdl","sas","gcoss"],R,X),blk("Block B",["slL","slR","row"],R,X),blk("Block C",["wmL","wmR","gmar"],R,X),blk("Block D",["hp","bd","bear"],R,X),blk("Cool-down",["ham","frog","f4","tn","child","book"],1,W)],
-[blk("Warm-up",["wgs","coss","wpull","tn","gbm","inch"],1,W),blk("Block A",["swing","gcoss","thru"],R,X),blk("Block B",["cln","gsq","pushup"],R,X),blk("Block C",["wmL","wmR","sm"],R,X),blk("Block D",["spL","spR","hp"],R,X),blk("Cool-down",["couch","pigeon","book","ham","frog","child"],1,W)]];
+[blk("Warm-up",["wgs","coss","wpull","tn","gbm","inch"],1,W),blk("Block A",["swing","gcoss","thru"],R,X),blk("Block B",["cln","gsq","pushup"],R,X),blk("Block C",["wmL","wmR","sm"],R,X),blk("Block D",["spL","spR","hp"],R,X),blk("Cool-down",["couch","pigeon","book","ham","frog","child"],1,W)],
+[blk("Warm-up",["catcow","wgs","pull","hinge","halo","inch"],1,W),Object.assign(blk("Full Body Burn",["row","cln","swing","hpull","amswing","thruster","ppress","pushup","aw","chop","curl","tri"],4,X),{src:"https://www.instagram.com/p/DfsZoFnxWw2/",rest:"60 to 90 s",reps:"8 reps",rm:{row:"8 reps, switch hands each round",cln:"8 reps, switch hands each round",hpull:"8 reps, switch hands each round",ppress:"8 reps, switch hands each round",chop:"8 reps, switch sides each round",aw:"4 each direction"},rl:"3 rounds, build to 4",wt:{row:"25 lb",cln:"25 lb",swing:"25 lb",hpull:"25 lb",amswing:"25 lb",thruster:"25 lb",ppress:"25 lb",aw:"15 lb",chop:"15 lb",curl:"15 lb",tri:"15 lb"}}),blk("Cool-down",["ham","couch","pigeon","book","child"],1,W)]];
+SETS[3].fixed=true;
 
 /* 3D poses: joint angles in degrees. Figure faces +z. L = figure's left.
    rx/ry/rz whole body; sp,cp lower/upper spine bend; st chest twist; ss side bend; hd head nod
@@ -226,6 +240,11 @@ const SW=[{rx:55,hL:70,hR:70,kL:25,kR:25,sL:25,sR:25,bL:-10,bR:10},{rx:-4,sL:90,
 const CS=[{rx:15,hL:70,aL:45,kL:120,aR:-60},{rx:15,hR:70,aR:-45,kR:120,aL:60}];
 const MAR=b=>[b,o(b,{hL:90,kL:90}),b,o(b,{hR:90,kR:90})];
 const PZ={
+amswing:{k:[{rx:55,hL:70,hR:70,kL:25,kR:25,sL:25,sR:25,bL:-10,bR:10},{rx:-3,sL:175,sR:175,bL:-8,bR:8}],w:"C",s:.75,cam:70},
+thruster:{k:[o(SQB,GOB),GOB,{sL:170,sR:170,bL:-10,bR:10,eL:20,eR:20},GOB],w:"C",s:.8,cam:35},
+ppress:{k:[{sR:15,bR:-10,eR:140},{hL:25,hR:25,kL:45,kR:45,sR:15,bR:-10,eR:140},{sR:175,bR:-8},{sR:15,bR:-10,eR:140}],w:"R",s:.8,cam:40},
+curl:{k:[{kL:90,kR:90,sL:5,sR:5,eL:10,eR:10,bL:-8,bR:8},{kL:90,kR:90,sL:10,sR:10,eL:140,eR:140,bL:-8,bR:8}],w:"C",s:1,cam:40},
+tri:{k:[{kL:90,kR:90,sL:165,sR:165,eL:130,eR:130,bL:-10,bR:10},{kL:90,kR:90,sL:170,sR:170,eL:10,eR:10,bL:-8,bR:8}],w:"C",s:1,cam:40},
 pushup:{k:[PLK,{rx:84,sL:5,sR:5,bL:30,bR:-30,eL:90,eR:90}],s:1,cam:60},
 aw:{k:[{kL:90,kR:90,sL:30,sR:30,bL:-10,bR:10},{kL:90,kR:90,sL:20,bL:-45,sR:-5,bR:-35,eR:20,st:-15},{kL:90,kR:90,sL:-40,sR:-40,eL:30,eR:30},{kL:90,kR:90,sR:20,bR:45,sL:-5,bL:35,eL:20,st:15}],w:"C",s:.8,cam:30},
 chop:{k:[{hL:0,kL:90,hR:90,kR:90,st:35,sL:25,sR:25,bL:-5,bR:35},{hL:0,kL:90,hR:90,kR:90,st:-30,sL:150,sR:150,bL:-35,bR:10}],w:"C",s:1,cam:20},
@@ -344,14 +363,14 @@ return{frame,thumb,setMode:m=>{mode=m}}}
 try{G=$("pose")?init3d():null}catch(e){G=null}
 
 
-const TAG={catcow:["mobility","back","core"],wgs:["mobility","legs"],pull:["shoulders","back"],wpull:["shoulders","back"],h9090:["mobility","legs"],gbm:["legs","core"],pry:["mobility","legs"],sqr:["mobility","legs","back"],hinge:["legs","mobility"],coss:["legs","mobility"],tn:["mobility","back","shoulders"],frog:["mobility","legs"],inch:["core","shoulders","mobility"],halo:["shoulders","mobility","core"],swing:["legs","back","core"],sas:["legs","core","shoulders"],kbdl:["legs","back"],gsq:["legs","core"],gcoss:["legs","mobility"],cln:["back","shoulders","legs"],reneg:["back","core"],row:["back","shoulders"],lunge:["legs","core"],fp:["shoulders"],press:["shoulders","core"],hpull:["shoulders","back","legs"],slL:["legs","core"],slR:["legs","core"],tguL:["shoulders","core"],tguR:["shoulders","core"],wmL:["obliques","core","shoulders"],wmR:["obliques","core","shoulders"],sm:["obliques","core"],mix:["obliques","core","back"],gmar:["core","legs"],dead:["core"],hp:["core","shoulders"],bd:["core","back"],bear:["core","shoulders"],spL:["obliques","core","shoulders"],spR:["obliques","core","shoulders"],thru:["core","obliques","shoulders"],aw:["obliques","shoulders","core"],chop:["obliques","core","shoulders"],rtwist:["obliques","core"],pushup:["shoulders","core"],ham:["mobility","legs"],couch:["mobility","legs"],pigeon:["mobility","legs"],f4:["mobility","legs"],book:["mobility","back"],child:["mobility","back","shoulders"]};
+const TAG={catcow:["mobility","back","core"],wgs:["mobility","legs"],pull:["shoulders","back"],wpull:["shoulders","back"],h9090:["mobility","legs"],gbm:["legs","core"],pry:["mobility","legs"],sqr:["mobility","legs","back"],hinge:["legs","mobility"],coss:["legs","mobility"],tn:["mobility","back","shoulders"],frog:["mobility","legs"],inch:["core","shoulders","mobility"],halo:["shoulders","mobility","core"],swing:["legs","back","core"],sas:["legs","core","shoulders"],kbdl:["legs","back"],gsq:["legs","core"],gcoss:["legs","mobility"],cln:["back","shoulders","legs"],reneg:["back","core"],row:["back","shoulders"],lunge:["legs","core"],fp:["shoulders"],press:["shoulders","core"],hpull:["shoulders","back","legs"],slL:["legs","core"],slR:["legs","core"],tguL:["shoulders","core"],tguR:["shoulders","core"],wmL:["obliques","core","shoulders"],wmR:["obliques","core","shoulders"],sm:["obliques","core"],mix:["obliques","core","back"],gmar:["core","legs"],dead:["core"],hp:["core","shoulders"],bd:["core","back"],bear:["core","shoulders"],spL:["obliques","core","shoulders"],spR:["obliques","core","shoulders"],thru:["core","obliques","shoulders"],aw:["obliques","shoulders","core"],chop:["obliques","core","shoulders"],rtwist:["obliques","core"],pushup:["shoulders","core"],amswing:["legs","shoulders","core"],thruster:["legs","shoulders"],ppress:["shoulders","legs"],curl:["shoulders"],tri:["shoulders"],ham:["mobility","legs"],couch:["mobility","legs"],pigeon:["mobility","legs"],f4:["mobility","legs"],book:["mobility","back"],child:["mobility","back","shoulders"]};
 const POOL={W:["catcow","wgs","pull","wpull","h9090","pry","inch","hinge","tn","sqr","gbm","coss","halo","bd","aw"],X:["ham","couch","pigeon","f4","book","child","frog","tn","catcow"],A:["swing","sas","kbdl","gsq","gcoss","lunge","cln","hpull","thru","row","press"],B:["cln","lunge","pushup","gsq","press","row","hpull","gcoss","kbdl","chop"],C:["mix","sm","gmar","press","halo","hpull","bear","chop","aw"],D:["dead","pushup","thru","hp","bd","bear","gbm","rtwist","aw"]};
 let FOCUS=[];try{FOCUS=JSON.parse(localStorage.getItem("bf-focus")||"[]")}catch(e){}
 let FSW=new Set();
 const KEEP=new Set(["swing","kbdl"]);const pairK=k=>/^(sl|tgu|wm|sp)[LR]$/.test(k)||KEEP.has(k);
 const sc=(k,f)=>{const i=(TAG[k]||[]).indexOf(f);return i<0?0:3-i};
 const fsum=k=>FOCUS.reduce((t,g)=>t+sc(k,g),0);
-function applyFocus(set,si){FSW=new Set();if(!FOCUS.length)return set;const used=new Set(set.flatMap(b=>b.s));
+function applyFocus(set,si){FSW=new Set();if(!FOCUS.length||set.fixed)return set;const used=new Set(set.flatMap(b=>b.s));
 return set.map((b,bi)=>{const type=b.n==="Warm-up"?"W":b.n==="Cool-down"?"X":"ABCD"[bi-1];const s=[...b.s];const n=(type==="W"||type==="X")?Math.min(2*FOCUS.length,3):Math.min(FOCUS.length,2);
 for(let q=0;q<n;q++){const f=FOCUS[q%FOCUS.length];
 const out=s.map((k,j)=>({k,j})).filter(x=>!pairK(x.k)&&!FSW.has(bi+":"+x.j)&&sc(x.k,f)<2).sort((a,c)=>fsum(a.k)-fsum(c.k))[0];if(!out)continue;
@@ -364,23 +383,24 @@ document.getElementById("focus").addEventListener("click",ev=>{const b=ev.target
 if(!f)FOCUS=[];else FOCUS=FOCUS.includes(f)?FOCUS.filter(x=>x!==f):[...FOCUS,f];
 try{localStorage.setItem("bf-focus",JSON.stringify(FOCUS))}catch(e){}paintFocus();build(si)});
 let si=0,B,order=[],cur=0,figKey="catcow";
-const info=b=>b.r>1?`${b.r} rounds · 30 s rest between rounds`:b.n==="Warm-up"?"1 round, flow through":"1 round, hold each";
+const repOf=(b,k)=>(b.rm&&b.rm[k])||b.reps||REP[k],wtOf=(b,k)=>(b.wt&&b.wt[k])||E[k][1];
+const info=b=>b.r>1?`${b.rl||b.r+" rounds"} · ${b.rest||"30 s"} rest between rounds`:b.n==="Warm-up"?"1 round, flow through":"1 round, hold each";
 
-const VID={pushup:"mECzqUIDWfU",aw:"RUASwKMgiCE",chop:"XENe6OJHbY4",rtwist:"PkGPokybYaU",halo:"LEjVh4scVy4",press:"CAx-Goxg6OI",hpull:"mP1BHxBeAEM",row:"tkPiy-pnO-4",swing:"bDCeXbMJVNs",sas:"5i_xp1vtkc4",kbdl:"-N4NjwW7bGA",gsq:"7-80HiXX1K8",pry:"i8YBz2rlwXU",gcoss:"rSaWYv37zzE",cln:"rndZDA3vUnU",reneg:"6rWeJh_e2jA",lunge:"niq8QoGEXfE",fp:"P_ijh09h23s",slL:"k83AIfjDbnI",slR:"k83AIfjDbnI",tguL:"06fs0BdJTug",tguR:"06fs0BdJTug",wmL:"v2bQSl57z2o",wmR:"v2bQSl57z2o",sm:"0skIA3bzB54",mix:"SXf6ePnQMJ8",gmar:"WB8St2oIrzI",dead:"Sa7msHujL3M",hp:"JKQMQvf6LpM",bd:"KA0ekfSePrQ",bear:"vyn5fkboQYg",spL:"q4VW3TXjFNA",spR:"q4VW3TXjFNA",thru:"uWn2uvYl-lY",catcow:"1Y0YjXS9sKI",wgs:"-CiWQ2IvY34",pull:"54d4TFnM2Z8",wpull:"mHWlgqPvyxI",h9090:"HUZimFZJZWU",gbm:"RESEoAnLEmk",sqr:"vlizhxKrgck",hinge:"z9h8Kjvwn70",coss:"6JKXuqmAYRI",tn:"ajI2-BV4h3o",frog:"aDpfBeXb5PU",inch:"IwnEoy_FnqI",ham:"8rGskUXQZU0",couch:"-rsIS-wl-ig",pigeon:"XwI8xIKEe-o",f4:"vDBG5ThaCFM",book:"fs8jrSgfcZo",child:"YTAwpiX2Dsg"};
+const VID={amswing:"0kDjIyMUvQc",thruster:"gI2fYF7ZAHI",ppress:"6al6JoM3vWU",curl:"RK3jafEq_P8",tri:"agtkm8sVJPc",pushup:"mECzqUIDWfU",aw:"RUASwKMgiCE",chop:"XENe6OJHbY4",rtwist:"PkGPokybYaU",halo:"LEjVh4scVy4",press:"CAx-Goxg6OI",hpull:"mP1BHxBeAEM",row:"tkPiy-pnO-4",swing:"bDCeXbMJVNs",sas:"5i_xp1vtkc4",kbdl:"-N4NjwW7bGA",gsq:"7-80HiXX1K8",pry:"i8YBz2rlwXU",gcoss:"rSaWYv37zzE",cln:"rndZDA3vUnU",reneg:"6rWeJh_e2jA",lunge:"niq8QoGEXfE",fp:"P_ijh09h23s",slL:"k83AIfjDbnI",slR:"k83AIfjDbnI",tguL:"06fs0BdJTug",tguR:"06fs0BdJTug",wmL:"v2bQSl57z2o",wmR:"v2bQSl57z2o",sm:"0skIA3bzB54",mix:"SXf6ePnQMJ8",gmar:"WB8St2oIrzI",dead:"Sa7msHujL3M",hp:"JKQMQvf6LpM",bd:"KA0ekfSePrQ",bear:"vyn5fkboQYg",spL:"q4VW3TXjFNA",spR:"q4VW3TXjFNA",thru:"uWn2uvYl-lY",catcow:"1Y0YjXS9sKI",wgs:"-CiWQ2IvY34",pull:"54d4TFnM2Z8",wpull:"mHWlgqPvyxI",h9090:"HUZimFZJZWU",gbm:"RESEoAnLEmk",sqr:"vlizhxKrgck",hinge:"z9h8Kjvwn70",coss:"6JKXuqmAYRI",tn:"ajI2-BV4h3o",frog:"aDpfBeXb5PU",inch:"IwnEoy_FnqI",ham:"8rGskUXQZU0",couch:"-rsIS-wl-ig",pigeon:"XwI8xIKEe-o",f4:"vDBG5ThaCFM",book:"fs8jrSgfcZo",child:"YTAwpiX2Dsg"};
 const KB=/swing|deadlift|Goblet|clean|Plank row|Floor press|Single-leg|Turkish|Windmill|march|Dead bug|Hollow|Bear|pull-through/i;
-function build(n){si=n;B=applyFocus(SETS[si],si);paintFocus();order=[];B.forEach((b,bi)=>b.s.forEach((k,j)=>order.push({bi,j,k})));
+function build(n){si=n;B=applyFocus(SETS[si],si);paintFocus();document.getElementById("focus").style.display=SETS[si].fixed?"none":"";order=[];B.forEach((b,bi)=>b.s.forEach((k,j)=>order.push({bi,j,k})));
 document.querySelectorAll("#tabs button").forEach((b,j)=>b.setAttribute("aria-pressed",j===si));
-$("list").innerHTML=B.map((b,bi)=>`<div class="card"><h3>${b.n}<small>${info(b)}</small></h3>${b.s.map((k,j)=>`<button class="row" data-b="${bi}" data-j="${j}"><img class="th" data-k="${k}" alt=""><div><b>${E[k][0]}${FSW.has(bi+":"+j)?'<i class="fx">your focus</i>':""}</b><span>${REP[k]}</span></div><em>${E[k][1]}</em></button>`).join("")}</div>`).join("");
+$("list").innerHTML=B.map((b,bi)=>`<div class="card"><h3>${b.n}<small>${info(b)}</small>${b.src?`<a class="src" href="${b.src}" target="_blank" rel="noopener">Original post on Instagram ↗</a>`:""}</h3>${b.s.map((k,j)=>`<button class="row" data-b="${bi}" data-j="${j}"><img class="th" data-k="${k}" alt=""><div><b>${E[k][0]}${FSW.has(bi+":"+j)?'<i class="fx">your focus</i>':""}</b><span>${repOf(b,k)}</span></div><em>${wtOf(b,k)}</em></button>`).join("")}</div>`).join("");
 document.querySelectorAll(".th").forEach(im=>{im.src="https://i.ytimg.com/vi/"+VID[im.dataset.k]+"/mqdefault.jpg"});if(G){const imgs=[...document.querySelectorAll(".th")];let n2=0;const step=()=>{const im=imgs[n2++];if(!im)return;try{im.src=G.thumb(im.dataset.k)}catch(e){}setTimeout(step,0)};setTimeout(step,50)}
 try{localStorage.setItem("dawn-set",si)}catch(e){}show(0)}
 function show(n){cur=Math.max(0,Math.min(order.length-1,n));const o2=order[cur],b=B[o2.bi],e=E[o2.k],t=TIPS[o2.k];figKey=o2.k;G&&G.setMode("auto");
-$("blk").textContent=`${b.n} · ${o2.j+1} of ${b.s.length}`+(b.r>1?` · ${b.r} rounds`:"");
-$("ex").textContent=e[0];$("reps").textContent=REP[o2.k];$("wt").textContent=e[1];
+$("blk").textContent=`${b.n} · ${o2.j+1} of ${b.s.length}`+(b.r>1?` · ${b.rl||b.r+" rounds"}`:"");
+$("ex").textContent=e[0];$("reps").textContent=repOf(b,o2.k);$("wt").textContent=wtOf(b,o2.k);
 $("tips").innerHTML=`<h4>How to do it</h4><ul class="do">${t[0].map(x=>`<li>${x}</li>`).join("")}</ul>`+(t[1].length?`<h4>Common mistakes</h4><ul class="no">${t[1].map(x=>`<li>${x}</li>`).join("")}</ul>`:"")+`<h4>Feel it in</h4><p>${t[2]}</p>`;
 $("demo").href="https://www.youtube.com/watch?v="+VID[o2.k];const src="https://www.youtube-nocookie.com/embed/"+VID[o2.k]+"?rel=0&playsinline=1&modestbranding=1";if($("yt").src!==src)$("yt").src=src;
 $("prev").disabled=cur===0;$("next").textContent=cur===order.length-1?"Done":(order[cur+1].bi!==o2.bi?"Next block ▶":"Next ▶");
 document.querySelectorAll(".row").forEach(r=>r.classList.toggle("on",+r.dataset.b===o2.bi&&+r.dataset.j===o2.j))}
-const CUE={pushup:[["l",1,"neck","anR","straight line"]],row:[["l",1,"pel","neck","flat back"],["l",2,"shL","shR","no twisting"]],gsq:[["l",0,"knR","toR","knees over toes"],["l",0,"knL","toL",""],["l",1,"pel","neck","chest up"]],pry:[["l",0,"knR","toR","knees out over toes"],["l",0,"knL","toL",""]],sqr:[["l",0,"knR","toR","knees over toes"]],
+const CUE={amswing:[["l",1,"pel","neck","ribs down, no arch"]],thruster:[["l",0,"knR","toR","knees over toes"]],ppress:[["l",1,"pel","neck","torso upright"]],curl:[["l",1,"pel","neck","kneel tall"]],tri:[["l",1,"pel","neck","ribs down"]],pushup:[["l",1,"neck","anR","straight line"]],row:[["l",1,"pel","neck","flat back"],["l",2,"shL","shR","no twisting"]],gsq:[["l",0,"knR","toR","knees over toes"],["l",0,"knL","toL",""],["l",1,"pel","neck","chest up"]],pry:[["l",0,"knR","toR","knees out over toes"],["l",0,"knL","toL",""]],sqr:[["l",0,"knR","toR","knees over toes"]],
 lunge:[["v",1,"anR","front knee over ankle"],["l",0,"knR","toR","knee over toes"]],coss:[["l",0,"knL","toL","knee over toes"]],gcoss:[["l",0,"knL","toL","knee over toes"],["l",1,"pel","neck","chest up"]],wgs:[["l",0,"knR","toR","knee over toes"]],
 hinge:[["l",1,"pel","neck","flat back"]],kbdl:[["l",1,"pel","neck","flat back"]],swing:[["l",1,"pel","neck","flat back, hips go back"]],sas:[["l",1,"pel","neck","flat back"],["l",2,"shL","shR","shoulders square"]],
 slL:[["l",1,"pel","neck","flat back"],["l",2,"hpL","hpR","hips square"]],slR:[["l",1,"pel","neck","flat back"],["l",2,"hpL","hpR","hips square"]],row:[["l",1,"pel","neck","flat back"],["l",2,"shL","shR","no twisting"]],hpull:[["l",1,"pel","neck","stand tall"]],
@@ -436,7 +456,7 @@ $("tabs").addEventListener("click",ev=>{const t=ev.target.closest("button");if(t
 $("list").addEventListener("click",ev=>{const t=ev.target.closest(".row");if(!t)return;show(order.findIndex(x=>x.bi===+t.dataset.b&&x.j===+t.dataset.j));scrollTo({top:0,behavior:"smooth"})});
 document.addEventListener("keydown",ev=>{if(ev.key==="ArrowRight")$("next").click();if(ev.key==="ArrowLeft")$("prev").click()});
 let s0=0;try{s0=+(localStorage.getItem("dawn-set")||0)}catch(e){}
-build(s0>=0&&s0<3?s0:0);
+build(s0>=0&&s0<4?s0:0);
 requestAnimationFrame(loop);
 }
 </script>
